@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "pageTitle": "Running calculator: pace and heart-rate zones",
+    "htmlLang": "en"
+  },
+  "langSwitcherAria": "Interface language",
+  "langRu": "Русский",
+  "langHy": "Հայերեն",
+  "langEn": "English",
+  "bpm": "bpm",
+  "pacePerKm": " /km",
+  "h1": "Your pace and heart-rate zones",
+  "subtitleHtml": "From a recent race or time trial we estimate your <strong>VDOT</strong> (current fitness index) using <strong>Jack Daniels</strong> tables. The <strong>Norwegian-style</strong> option keeps fast sessions slightly easier so you recover faster. <strong>Classic Daniels</strong> is the more intense, traditional plan. Pick what matches how you feel. <em>Not medical advice.</em>",
+  "glossarySummary": "Mini glossary (what do these terms mean?)",
+  "glossaryItems": [
+    "<strong>HR / BPM</strong> — your heart rate (beats per minute).",
+    "<strong>Max HR</strong> — the highest heart rate you have seen on your watch during a very hard effort.",
+    "<strong>Lactate threshold</strong> — the intensity where legs start to “burn”. <strong>LTHR</strong> is the heart rate around that boundary.",
+    "<strong>VDOT</strong> — a single fitness score from Daniels; higher means faster training paces.",
+    "<strong>Easy, Marathon, Threshold, etc.</strong> — workout types from easy jogging to fast repeats.",
+    "<strong>Sub-threshold</strong> — fairly fast but breathing stays controlled; you are not sprint-flat-out."
+  ],
+  "modeSectionTitle": "Choose training style",
+  "modeRadiogroupAria": "Mode",
+  "modeNo": "Norwegian-style (gentler)",
+  "modeJd": "Classic Daniels (intense)",
+  "modeHintNo": "A per-km cushion is added to Daniels pace targets; on fast days keep HR clearly below your lactate-threshold HR. Easy days stay under 70% of max HR.",
+  "modeHintJd": "Paces follow Daniels tables (easy, marathon, threshold, interval, repetition). HR values are rough guides from max HR and threshold HR, without the Norwegian pace cushion.",
+  "fieldsSectionTitle": "Your inputs",
+  "distLabel": "Race or time-trial distance",
+  "distHint": "Pick a distance you raced or tested recently at high effort (not a PR from years ago).",
+  "dist5k": "5 km",
+  "dist10k": "10 km",
+  "dist15k": "15 km",
+  "distHalf": "Half marathon (21.1 km)",
+  "raceResultLabel": "Time for that effort",
+  "minutes": "Minutes",
+  "seconds": "Seconds",
+  "maxHrLabel": "Maximum heart rate",
+  "maxHrHint": "Usually in your watch or sports app (Garmin, Apple Health, etc.). If unsure, leave a typical default.",
+  "ltHrLabel": "Heart rate at lactate threshold (LTHR)",
+  "ltHrHint": "The HR where running starts to feel “hard”. Many watches estimate it; a chest strap is more accurate.",
+  "slowSecLabel": "Safety cushion (sec/km)",
+  "slowSecHint": "How many seconds per km slower than classic Daniels for fast work. About 5–7 s/km often feels more sustainable.",
+  "hrCapLabel": "HR cap on fast days",
+  "hrCapHint": "How many beats per minute to stay below your threshold HR to avoid excessive lactate stress.",
+  "hrStrictLabel": "Stricter cap (often −7 bpm):",
+  "hrLooseLabel": "Softer cap (often −5 bpm):",
+  "tableSectionTitle": "Suggested workout targets",
+  "thKind": "Workout type",
+  "thPace": "Target pace",
+  "thHr": "Target HR",
+  "emptyStateTime": "Enter a realistic time for your trial.",
+  "vdotLine": "<strong>VDOT</strong> (Daniels index) ≈ <strong>{{vdot}}</strong> · trial: {{km}} km in {{time}}",
+  "jdRecHrNote": "under 70% of your max HR",
+  "noRecHrNote": "under 70% of your max HR {{maxHr}}",
+  "belowLtNote": "below your threshold HR {{lt}}",
+  "belowThresholdSpan": "{{small}}–{{big}} bpm below threshold {{lt}}",
+  "notAboveHr": "not above this HR",
+  "rowsJd": [
+    {
+      "name": "Recovery / very easy",
+      "sub": "slower than Daniels easy pace",
+      "tip": "Easiest running after hard work or on its own day — recover without adding fatigue.\n\nExample: 30–40 minutes very relaxed with walk breaks if needed; easy conversation. The pace here is slower than a normal Daniels easy day — for when legs feel heavy.",
+      "hrTpl": "up to {{recHrCap}} <span class=\"muted only-jd-inline\">({{jdRecHrNote}})</span>"
+    },
+    {
+      "name": "Easy (E)",
+      "sub": "main volume, conversational",
+      "tip": "Most weekly mileage — steady runs without gasping.\n\nExample: 45–90 minutes even pace; several sentences in one go. HR is a guide (sleep, heat, stress shift numbers).",
+      "hrTpl": "{{easyHr}} {{bpm}}"
+    },
+    {
+      "name": "Marathon pace (M)",
+      "sub": "long segments “marathon feel”",
+      "tip": "Steady work closer to marathon than easy; still mostly aerobic.\n\nExample: 3×15 min at table pace with 3 min easy between; or one 40–60 min block without threshold burn. Build volume gradually.",
+      "hrTpl": "{{marHr}} {{bpm}}"
+    },
+    {
+      "name": "Threshold (T)",
+      "sub": "sustainable “on the edge”, not a sprint",
+      "tip": "Work near lactate threshold — hard but steady for a while.\n\nExample: 2×10 min at table pace with 2 min easy; or one 20 min segment without HR drifting up at the end. If you sound like a 200 m sprint, the pace is too fast.",
+      "hrTpl": "{{thrHr}} {{bpm}} · about {{thrLt}} {{bpm}} vs threshold HR ({{lt}} {{bpm}})"
+    },
+    {
+      "name": "Interval (I)",
+      "sub": "roughly 3–5 min reps, very hard breathing",
+      "tip": "Several minutes near VO2max with partial recovery between reps.\n\nExample: 5×3 min at table pace, 2–3 min easy jog between; or 6×800 m on track. Keep the set even — last rep should not collapse.",
+      "hrTpl": "{{intHr}} {{bpm}}"
+    },
+    {
+      "name": "Repetitions (R)",
+      "sub": "very short fast strides",
+      "tip": "Very short fast reps with long recovery — leg speed and smoothness, not a 5-minute gasp.\n\nExample: 8×200 m at table pace with 200 m walk or 2–3 min very easy between; or 10×30 s fast / 90 s very easy. If you cut recovery a lot, it becomes more like intervals.",
+      "hrTpl": "{{repHr}} {{bpm}}"
+    }
+  ],
+  "rowsNo": [
+    {
+      "name": "Recovery",
+      "sub": "about 20 to ~40 min; very easy",
+      "tip": "A day without speed — let legs and the nervous system recover after hard work.\n\nExample: about 20–40 minutes very slowly; HR strictly under 70% of max even if it feels too slow. Walk/jog mix is fine — do not push HR up.",
+      "hrTpl": "up to {{recHrCap}} <span class=\"muted\">({{noRecHrNote}})</span>"
+    },
+    {
+      "name": "Easy (slow)",
+      "sub": "main volume",
+      "tip": "Most of weekly mileage — no leg burn, no panting.\n\nExample: 50–70 minutes even; full-sentence conversation. Use pace plus HR and feel (sleep, heat change numbers).",
+      "hrTpl": "{{easyHr}} {{bpm}}"
+    },
+    {
+      "name": "Long aerobic",
+      "sub": "between easy and marathon, no threshold",
+      "tip": "A bit faster than habitual easy, far from threshold — a bridge toward marathon-pace long work.\n\nExample: 40 minutes steady average without finishing faster; or 3×12 min slightly faster than easy with 2 min easy between.",
+      "hrTpl": "{{aerHr}} {{bpm}}"
+    },
+    {
+      "name": "Tempo (sub-threshold)",
+      "sub": "steady block: Daniels threshold plus part of Norwegian cushion",
+      "tip": "Long even block “fast but not burning” — softer than classic Daniels threshold.\n\nExample: 25 minutes one steady pace without HR rising at the end; or 3×8 min with 2 min easy. If you cannot speak short phrases, slow slightly.",
+      "hrTpl": "{{tempoHr}} {{bpm}} <span class=\"muted\">({{belowLt}})</span>"
+    },
+    {
+      "name": "Sub-threshold intervals (long)",
+      "sub": "cruise: Daniels threshold + {{slow}} s/km",
+      "tip": "Long cruise reps slightly below classic threshold pace; HR clearly under threshold HR.\n\nExample: 4×6 min at table pace, 2 min easy between; or 3×10 min with one minute between. Avoid HR spikes at the end of each rep.",
+      "hrTpl": "{{qualHr}} {{bpm}} <span class=\"muted\">({{belowThresholdSpan}})</span>"
+    },
+    {
+      "name": "Sub-threshold intervals (shorter / faster)",
+      "sub": "Daniels interval + {{slow}} s/km; HR under cap",
+      "tip": "Shorter and noticeably faster than the long cruise, with the same Norwegian pace tweak and HR cap — without harsh burn.\n\nExample: 8×2 min at table pace, 90 s easy between; or 10×400 m checking HR after each. If you hit the ceiling, slow the next rep.",
+      "hrTpl": "{{qualHr}} {{bpm}}"
+    },
+    {
+      "name": "Repetitions (use sparingly)",
+      "sub": "often skipped in Norwegian logic; if you do them, stay under threshold",
+      "tip": "In Daniels, very short strides with long recovery. In a softer Norwegian plan this is often removed — easy to add excess nervous-system stress.\n\nExample if you still do them: 6×150 m, calm between reps, not a sprint; not above the HR shown. Beginners often skip this row.",
+      "hrTpl": "up to {{repCap}} <span class=\"muted\">({{notAboveHr}})</span>"
+    }
+  ]
+}

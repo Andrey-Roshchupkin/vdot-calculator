@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Беговой калькулятор: темп и зоны пульса</title>
+    <meta
+      name="description"
+      content="Калькулятор беговых темпов и зон пульса по VDOT (Jack Daniels) с норвежским и классическим режимами, подсказками по тренировкам и локализацией."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Беговой калькулятор: темп и зоны пульса" />
+    <meta
+      property="og:description"
+      content="Рассчитайте темп и пульсовые зоны по результату контрольного забега: VDOT, тренировочные ориентиры и два режима расчёта."
+    />
+    <link rel="stylesheet" href="norwegian-running-calculator.css" />
+  </head>
+  <body data-mode="no">
+    <main class="page" aria-labelledby="appH1">
+      <header>
+        <div class="header-title-row">
+          <h1 id="appH1"></h1>
+          <div
+            class="lang-switch"
+            role="group"
+            id="langSwitch"
+            aria-label=""
+          >
+            <button type="button" class="lang-btn" data-lang="ru"></button>
+            <button type="button" class="lang-btn" data-lang="hy"></button>
+            <button type="button" class="lang-btn" data-lang="en"></button>
+          </div>
+        </div>
+        <p class="subtitle" id="appSubtitle"></p>
+        <details class="glossary-acc">
+          <summary id="glossarySummary"></summary>
+          <ul id="glossaryList"></ul>
+        </details>
+      </header>
+
+      <section aria-labelledby="secMode">
+        <h2 id="secMode"></h2>
+        <div class="mode-row" role="radiogroup" id="modeRadiogroup">
+          <input type="radio" name="mode" id="modeNo" value="no" checked />
+          <label for="modeNo" id="labelModeNo"></label>
+          <input type="radio" name="mode" id="modeJd" value="jd" />
+          <label for="modeJd" id="labelModeJd"></label>
+        </div>
+        <p class="mode-hint" id="modeHint" aria-live="polite"></p>
+
+        <h2 class="h2-divider" id="secFields"></h2>
+
+        <div class="field">
+          <label for="dist" id="labelDist"></label>
+          <p class="hint" id="hintDist"></p>
+          <select id="dist" aria-describedby="hintDist">
+            <option value="5000">5 км</option>
+            <option value="10000">10 км</option>
+            <option value="15000">15 км</option>
+            <option value="21097">Полумарафон (21,1 км)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <span class="field-title-text" id="labelRaceResult"></span>
+          <div class="row2">
+            <div>
+              <span class="hint" style="margin: 0 0 0.25rem" id="hintMm"></span>
+              <input
+                id="mm"
+                type="number"
+                min="0"
+                step="1"
+                value="22"
+                inputmode="numeric"
+                aria-labelledby="labelRaceResult hintMm"
+              />
+            </div>
+            <div>
+              <span class="hint" style="margin: 0 0 0.25rem" id="hintSs"></span>
+              <input
+                id="ss"
+                type="number"
+                min="0"
+                max="59"
+                step="1"
+                value="30"
+                inputmode="numeric"
+                aria-labelledby="labelRaceResult hintSs"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="maxHr" id="labelMaxHr"></label>
+          <p class="hint" id="hintMaxHr"></p>
+          <input
+            id="maxHr"
+            type="number"
+            min="120"
+            max="220"
+            step="1"
+            value="185"
+            aria-describedby="hintMaxHr"
+          />
+        </div>
+
+        <div class="field">
+          <label for="ltHr" id="labelLtHr"></label>
+          <p class="hint" id="hintLtHr"></p>
+          <input
+            id="ltHr"
+            type="number"
+            min="100"
+            max="200"
+            step="1"
+            value="157"
+            aria-describedby="hintLtHr"
+          />
+        </div>
+
+        <div class="field only-no">
+          <label for="slowSec" id="labelSlowSec"></label>
+          <p class="hint" id="hintSlowSec"></p>
+          <input
+            id="slowSec"
+            type="number"
+            min="0"
+            max="25"
+            step="1"
+            value="6"
+            aria-describedby="hintSlowSec"
+          />
+        </div>
+
+        <div class="field only-no">
+          <span class="field-title-text" id="labelHrCap"></span>
+          <p class="hint" id="hintHrCap"></p>
+          <label for="hrOffStrict" style="font-size: 0.9rem; color: #666" id="labelHrStrict"></label>
+          <input
+            id="hrOffStrict"
+            type="number"
+            min="3"
+            max="25"
+            step="1"
+            value="7"
+            aria-describedby="hintHrCap"
+          />
+          <label
+            for="hrOffLoose"
+            style="margin-top: 0.65rem; font-size: 0.9rem; color: #666"
+            id="labelHrLoose"
+          ></label>
+          <input
+            id="hrOffLoose"
+            type="number"
+            min="3"
+            max="25"
+            step="1"
+            value="5"
+            aria-describedby="hintHrCap"
+          />
+        </div>
+      </section>
+
+      <section class="panel-scroll" aria-labelledby="secTable">
+        <h2 id="secTable"></h2>
+        <p class="vdot-badge" id="vdotLine" aria-live="polite"></p>
+        <table aria-describedby="tableCaption">
+          <caption id="tableCaption" class="sr-only">
+            Таблица тренировочных ориентиров по темпу и пульсу
+          </caption>
+          <thead>
+            <tr>
+              <th id="thKind"></th>
+              <th id="thPace"></th>
+              <th id="thHr"></th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="norwegian-running-calculator.js"></script>
+  </body>
+</html>
